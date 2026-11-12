@@ -1,5 +1,6 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -13,7 +14,9 @@
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <!-- Canvas Confetti & html2pdf CDN -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
@@ -24,22 +27,28 @@
       size: A4 portrait;
       margin: 8mm;
     }
+
     @media print {
-      html, body {
+
+      html,
+      body {
         height: auto !important;
         margin: 0 !important;
         padding: 0 !important;
         overflow: hidden !important;
         background: #ffffff !important;
       }
+
       body * {
         visibility: hidden !important;
       }
+
       #receiptModal,
       #receiptModal #printableInvoice,
       #receiptModal #printableInvoice * {
         visibility: visible !important;
       }
+
       #receiptModal {
         position: absolute !important;
         left: 0 !important;
@@ -54,6 +63,7 @@
         page-break-after: avoid !important;
         page-break-inside: avoid !important;
       }
+
       .no-print,
       .modal-backdrop,
       header,
@@ -64,6 +74,7 @@
     }
   </style>
 </head>
+
 <body>
 
   <!-- MAIN HEADER (STICKY AT VERY TOP) -->
@@ -71,7 +82,8 @@
     <div class="container">
       <div class="header-row">
         <div class="header-left-wrap">
-          <button class="mobile-menu-btn" onclick="toggleMobileNav()" aria-label="Toggle navigation menu">
+          <button type="button" class="mobile-menu-btn" onclick="toggleMobileNav()" aria-label="Toggle navigation menu"
+            aria-expanded="false" aria-controls="mobileNavDrawer">
             <span></span>
             <span></span>
             <span></span>
@@ -93,18 +105,27 @@
 
         <div class="header-actions">
           <button class="action-btn" onclick="handleHeaderAccountClick()">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7" r="4" stroke-width="2"/></svg>
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" stroke-width="2" stroke-linecap="round" />
+              <circle cx="12" cy="7" r="4" stroke-width="2" />
+            </svg>
             Account
           </button>
           <button class="action-btn" onclick="toggleCartDrawer()">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
             Cart
             <span class="badge-count" id="cartCountDesktop">0</span>
           </button>
         </div>
 
         <button class="mobile-cart-btn" onclick="toggleCartDrawer()" aria-label="Cart">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
           <span class="badge-count" id="cartCountMobileHeader">0</span>
         </button>
 
@@ -119,22 +140,29 @@
         <div class="pay-spinner-ring"></div>
         <div class="pay-spinner-center">
           <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
         </div>
       </div>
-      <h2 style="font-family:var(--font-serif); font-size:24px; color:var(--primary-dark); margin-bottom:8px;">Verifying Payment Status</h2>
-      <p style="font-size:14px; color:var(--text-muted);">Please hold on while we confirm your transaction with PhonePe PG...</p>
+      <h2 style="font-family:var(--font-serif); font-size:24px; color:var(--primary-dark); margin-bottom:8px;">Verifying
+        Payment Status</h2>
+      <p style="font-size:14px; color:var(--text-muted);">Please hold on while we confirm your transaction with PhonePe
+        PG...</p>
     </div>
 
     <!-- SUCCESS STATE (Shown on confirmation) -->
     <div class="order-verifying-card" id="successState" style="display:none;">
       <div class="success-icon-anim">
-        <svg width="42" height="42" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+        <svg width="42" height="42" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+        </svg>
       </div>
-      <h1 style="font-family:var(--font-serif); font-size:28px; color:var(--primary-dark); margin-bottom:6px;">Payment Successful & Order Confirmed!</h1>
+      <h1 style="font-family:var(--font-serif); font-size:28px; color:var(--primary-dark); margin-bottom:6px;">Payment
+        Successful & Order Confirmed!</h1>
       <p style="font-size:14.5px; color:var(--text-muted); max-width:480px; margin:0 auto 20px;">
-        Thank you for choosing Barchi Furniture. Your transaction has been verified and your custom handcrafted order is placed.
+        Thank you for choosing Barchi Furniture. Your transaction has been verified and your custom handcrafted order is
+        placed.
       </p>
 
       <div class="order-detail-box">
@@ -148,7 +176,9 @@
         </div>
         <div class="order-detail-row">
           <span class="order-detail-label">Payment Status</span>
-          <span class="order-detail-value" style="color:#16a34a; background:#dcfce7; padding:2px 8px; border-radius:4px; font-size:12px;">PAID & VERIFIED</span>
+          <span class="order-detail-value"
+            style="color:#16a34a; background:#dcfce7; padding:2px 8px; border-radius:4px; font-size:12px;">PAID &
+            VERIFIED</span>
         </div>
         <div class="order-detail-row" id="dispTxnRow" style="display:none;">
           <span class="order-detail-label">Transaction Reference</span>
@@ -161,47 +191,67 @@
       </div>
 
       <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:24px;">
-        <button onclick="downloadDirectPDFReceipt()" class="btn-primary" style="padding:12px 22px; font-size:13.5px; background:linear-gradient(135deg, #5f259f 0%, #7c3aed 100%); border:none; box-shadow:0 4px 14px rgba(95, 37, 159, 0.35); display:inline-flex; align-items:center; gap:6px;">
-          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+        <button onclick="downloadDirectPDFReceipt()" class="btn-primary"
+          style="padding:12px 22px; font-size:13.5px; background:linear-gradient(135deg, #5f259f 0%, #7c3aed 100%); border:none; box-shadow:0 4px 14px rgba(95, 37, 159, 0.35); display:inline-flex; align-items:center; gap:6px;">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
           Download PDF Receipt
         </button>
-        <button onclick="openSuccessReceiptModal()" class="btn-primary" style="padding:12px 20px; font-size:13.5px; background:#ffffff; color:#334155; border:1px solid #cbd5e1;">
+        <button onclick="openSuccessReceiptModal()" class="btn-primary"
+          style="padding:12px 20px; font-size:13.5px; background:#ffffff; color:#334155; border:1px solid #cbd5e1;">
           View Invoice
         </button>
-        <a href="account.html" class="btn-primary" style="padding:12px 20px; font-size:13.5px; background:var(--primary-dark);">My Account</a>
-        <a href="index.html" class="btn-primary" style="padding:12px 20px; font-size:13.5px; background:var(--bg-soft-gray); color:var(--text-main);">Continue Shopping</a>
+        <a href="account.html" class="btn-primary"
+          style="padding:12px 20px; font-size:13.5px; background:var(--primary-dark);">My Account</a>
+        <a href="index.html" class="btn-primary"
+          style="padding:12px 20px; font-size:13.5px; background:var(--bg-soft-gray); color:var(--text-main);">Continue
+          Shopping</a>
       </div>
     </div>
 
     <!-- FAILED / CANCELLED STATE -->
     <div class="order-verifying-card" id="failedState" style="display:none;">
-      <div style="width:80px; height:80px; background:#fee2e2; color:#dc2626; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 20px;">
-        <svg width="40" height="40" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+      <div
+        style="width:80px; height:80px; background:#fee2e2; color:#dc2626; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 20px;">
+        <svg width="40" height="40" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+        </svg>
       </div>
-      <h2 style="font-family:var(--font-serif); font-size:26px; color:#991b1b; margin-bottom:8px;">Payment Not Completed</h2>
+      <h2 style="font-family:var(--font-serif); font-size:26px; color:#991b1b; margin-bottom:8px;">Payment Not Completed
+      </h2>
       <p style="font-size:14.5px; color:var(--text-muted); max-width:480px; margin:0 auto 24px;" id="failedMsg">
         The transaction was cancelled or declined by PhonePe gateway. No money was deducted.
       </p>
       <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
-        <a href="payment.html" class="btn-primary" style="padding:12px 24px; font-size:13.5px; background:#5f259f;">Retry Payment</a>
-        <a href="index.html" class="btn-primary" style="padding:12px 24px; font-size:13.5px; background:var(--bg-soft-gray); color:var(--text-main);">Return Home</a>
+        <a href="payment.html" class="btn-primary"
+          style="padding:12px 24px; font-size:13.5px; background:#5f259f;">Retry Payment</a>
+        <a href="index.html" class="btn-primary"
+          style="padding:12px 24px; font-size:13.5px; background:var(--bg-soft-gray); color:var(--text-main);">Return
+          Home</a>
       </div>
     </div>
   </div>
 
   <!-- RECEIPT MODAL BACKDROP -->
-  <div class="modal-backdrop" id="receiptBackdrop" onclick="closeOrderReceiptModal()" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.75); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); z-index:99990;"></div>
+  <div class="modal-backdrop" id="receiptBackdrop" onclick="closeOrderReceiptModal()"
+    style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.75); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); z-index:99990;">
+  </div>
 
   <!-- RECEIPT MODAL -->
-  <div id="receiptModal" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); width:94%; max-width:640px; max-height:88vh; overflow-y:auto; background:#ffffff; border-radius:20px; box-shadow:0 25px 60px rgba(0,0,0,0.3); z-index:99999; padding:24px 20px; border:1px solid #e2e8f0;">
-    <button onclick="closeOrderReceiptModal()" aria-label="Close" style="position:absolute; top:14px; right:14px; background:#f1f5f9; border:none; width:32px; height:32px; border-radius:50%; font-size:18px; color:#475569; cursor:pointer; font-weight:700; display:flex; align-items:center; justify-content:center;">&times;</button>
+  <div id="receiptModal"
+    style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); width:94%; max-width:640px; max-height:88vh; overflow-y:auto; background:#ffffff; border-radius:20px; box-shadow:0 25px 60px rgba(0,0,0,0.3); z-index:99999; padding:24px 20px; border:1px solid #e2e8f0;">
+    <button onclick="closeOrderReceiptModal()" aria-label="Close"
+      style="position:absolute; top:14px; right:14px; background:#f1f5f9; border:none; width:32px; height:32px; border-radius:50%; font-size:18px; color:#475569; cursor:pointer; font-weight:700; display:flex; align-items:center; justify-content:center;">&times;</button>
     <div id="receiptModalBody"></div>
   </div>
 
   <!-- FOOTER -->
   <footer class="site-footer" style="padding:24px 0; border-top:1px solid #e2e8f0; margin-top:40px;">
     <div class="container" style="text-align:center;">
-      <p style="font-size:0.85rem; color:var(--text-muted); margin:0;">&copy; 2026 BARCHI FURNITURE. All Rights Reserved.</p>
+      <p style="font-size:0.85rem; color:var(--text-muted); margin:0;">&copy; 2026 BARCHI FURNITURE. All Rights
+        Reserved.</p>
     </div>
   </footer>
 
@@ -209,7 +259,7 @@
   <script>
     function triggerConfetti() {
       if (typeof confetti !== 'function') return;
-      
+
       const count = 200;
       const defaults = {
         origin: { y: 0.65 },
@@ -555,7 +605,7 @@
           if (typeof cart !== 'undefined') cart = [];
           if (typeof saveState === 'function') saveState();
           if (typeof updateCartBadges === 'function') updateCartBadges();
-        } catch (e) {}
+        } catch (e) { }
 
         // 4. Notify Admin Panel (once per order)
         if (!_orderNotified) {
@@ -570,8 +620,8 @@
                 productName: pendingOrder.items?.[0]?.title || 'PhonePe Verified Order',
                 total: finalAmount
               })
-            }).catch(e => {});
-          } catch (e) {}
+            }).catch(e => { });
+          } catch (e) { }
         }
       }
 
@@ -612,32 +662,38 @@
       }
     });
   </script>
-  
 
-  
+
+
 
   <!-- SIDE NAVIGATION DRAWER (DESKTOP & MOBILE) -->
-  <div class="mobile-nav-drawer" id="mobileNavDrawer">
-    <div class="mobile-nav-header">
-      <a href="index.html" class="brand-logo" style="text-decoration:none;">
-        <img src="images/barchi-logo.png" alt="Barchi Logo" class="brand-logo-img">
-        <div class="brand-logo-text">
-          <div class="logo-main">BARCHI <span>FURNITURE</span></div>
-          <div class="logo-sub">LUXURY LIVING</div>
+  <dialog class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Navigation menu">
+    <div class="mobile-nav-scroller">
+      <nav class="mobile-nav-sheet" aria-label="Mobile menu">
+        <div class="mobile-nav-header">
+          <a href="index.html" class="brand-logo" style="text-decoration:none;">
+            <img src="images/barchi-logo.png" alt="Barchi Logo" class="brand-logo-img">
+            <div class="brand-logo-text">
+              <div class="logo-main">BARCHI <span>FURNITURE</span></div>
+              <div class="logo-sub">LUXURY LIVING</div>
+            </div>
+          </a>
+          <button type="button" class="close-btn mobile-nav-close-btn" style="color:var(--primary-dark)"
+            onclick="closeMobileNav()" aria-label="Close navigation menu" autofocus>&times;</button>
         </div>
-      </a>
-      <button class="close-btn" style="color:var(--primary-dark)" onclick="toggleMobileNav()">&times;</button>
+        <div class="mobile-nav-body">
+          <ul class="mobile-nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="allcategorie.html">Category</a></li>
+            <li><a href="account.html">Account</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="policies.html">Policies</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+      </nav>
     </div>
-    <div class="mobile-nav-body">
-      <ul class="mobile-nav-list">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="allcategorie.html">Category</a></li>
-        <li><a href="account.html">Account</a></li>
-        <li><a href="about.html">About Us</a></li>
-        <li><a href="policies.html">Policies</a></li>
-        <li><a href="contact.html">Contact Us</a></li>
-      </ul>
-    </div>
-  </div>
+  </dialog>
 </body>
+
 </html>

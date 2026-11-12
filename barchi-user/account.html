@@ -1,21 +1,25 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>My Profile & Order History — Barchi Furniture</title>
-  <meta name="description" content="View your customer profile details, account preferences, and past furniture order history at Barchi Furniture.">
+  <meta name="description"
+    content="View your customer profile details, account preferences, and past furniture order history at Barchi Furniture.">
   <meta name="theme-color" content="#2d2b2a">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Barchi Furniture">
   <link rel="apple-touch-icon" href="icon-192.png">
-  
+
   <!-- Fonts & Styles -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <!-- html2pdf CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
@@ -25,22 +29,28 @@
       size: A4 portrait;
       margin: 8mm;
     }
+
     @media print {
-      html, body {
+
+      html,
+      body {
         height: auto !important;
         margin: 0 !important;
         padding: 0 !important;
         overflow: hidden !important;
         background: #ffffff !important;
       }
+
       body * {
         visibility: hidden !important;
       }
+
       #receiptModal,
       #receiptModal #printableInvoice,
       #receiptModal #printableInvoice * {
         visibility: visible !important;
       }
+
       #receiptModal {
         position: absolute !important;
         left: 0 !important;
@@ -55,6 +65,7 @@
         page-break-after: avoid !important;
         page-break-inside: avoid !important;
       }
+
       .no-print,
       .modal-backdrop,
       header,
@@ -68,16 +79,18 @@
   <!-- Supabase JS Client CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
+
 <body>
 
   <!-- MAIN HEADER (STICKY AT VERY TOP) -->
   <header class="main-header">
     <div class="container">
       <div class="header-row">
-        
+
         <!-- Left Wrap: Mobile Hamburger + Barchi Logo -->
         <div class="header-left-wrap">
-          <button class="mobile-menu-btn" onclick="toggleMobileNav()" aria-label="Toggle navigation menu">
+          <button type="button" class="mobile-menu-btn" onclick="toggleMobileNav()" aria-label="Toggle navigation menu"
+            aria-expanded="false" aria-controls="mobileNavDrawer">
             <span></span>
             <span></span>
             <span></span>
@@ -102,9 +115,12 @@
         <!-- Search Bar -->
         <div class="header-search">
           <div class="search-input-wrap">
-            <input type="text" id="searchInput" placeholder="Search solid teak beds, royal sofas, dining..." aria-label="Search products">
+            <input type="text" id="searchInput" placeholder="Search solid teak beds, royal sofas, dining..."
+              aria-label="Search products">
             <button class="search-btn" onclick="executeSearch('searchInput')" aria-label="Submit Search">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-width="2" stroke-linecap="round"/></svg>
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-width="2" stroke-linecap="round" />
+              </svg>
             </button>
           </div>
         </div>
@@ -112,18 +128,27 @@
         <!-- Desktop Action Buttons -->
         <div class="header-actions">
           <button class="action-btn" onclick="handleHeaderAccountClick()">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7" r="4" stroke-width="2"/></svg>
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" stroke-width="2" stroke-linecap="round" />
+              <circle cx="12" cy="7" r="4" stroke-width="2" />
+            </svg>
             Account
           </button>
           <button class="action-btn" onclick="toggleCartDrawer()">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
             Cart
             <span class="badge-count" id="cartCountDesktop">0</span>
           </button>
         </div>
 
         <button class="mobile-cart-btn" onclick="toggleCartDrawer()" aria-label="Cart">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
           <span class="badge-count" id="cartCountMobileHeader">0</span>
         </button>
 
@@ -131,29 +156,34 @@
     </div>
   </header>
 
-    <!-- SIDE NAVIGATION DRAWER (DESKTOP & MOBILE) -->
-  <div class="mobile-nav-drawer" id="mobileNavDrawer">
-    <div class="mobile-nav-header">
-      <a href="index.html" class="brand-logo" style="text-decoration:none;">
-        <img src="images/barchi-logo.png" alt="Barchi Logo" class="brand-logo-img">
-        <div class="brand-logo-text">
-          <div class="logo-main">BARCHI <span>FURNITURE</span></div>
-          <div class="logo-sub">LUXURY LIVING</div>
+  <!-- SIDE NAVIGATION DRAWER (DESKTOP & MOBILE) -->
+  <dialog class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Navigation menu">
+    <div class="mobile-nav-scroller">
+      <nav class="mobile-nav-sheet" aria-label="Mobile menu">
+        <div class="mobile-nav-header">
+          <a href="index.html" class="brand-logo" style="text-decoration:none;">
+            <img src="images/barchi-logo.png" alt="Barchi Logo" class="brand-logo-img">
+            <div class="brand-logo-text">
+              <div class="logo-main">BARCHI <span>FURNITURE</span></div>
+              <div class="logo-sub">LUXURY LIVING</div>
+            </div>
+          </a>
+          <button type="button" class="close-btn mobile-nav-close-btn" style="color:var(--primary-dark)"
+            onclick="closeMobileNav()" aria-label="Close navigation menu" autofocus>&times;</button>
         </div>
-      </a>
-      <button class="close-btn" style="color:var(--primary-dark)" onclick="toggleMobileNav()">&times;</button>
+        <div class="mobile-nav-body">
+          <ul class="mobile-nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="allcategorie.html">Category</a></li>
+            <li><a href="account.html">Account</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="policies.html">Policies</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+      </nav>
     </div>
-    <div class="mobile-nav-body">
-      <ul class="mobile-nav-list">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="allcategorie.html">Category</a></li>
-        <li><a href="account.html">Account</a></li>
-        <li><a href="about.html">About Us</a></li>
-        <li><a href="policies.html">Policies</a></li>
-        <li><a href="contact.html">Contact Us</a></li>
-      </ul>
-    </div>
-  </div>
+  </dialog>
 
   <!-- BREADCRUMB BAR -->
   <div class="container" style="padding-top:20px;">
@@ -165,41 +195,62 @@
   <!-- MAIN ACCOUNT & ORDER HISTORY PAGE WRAPPER -->
   <main class="account-wrapper">
     <div class="container">
-      
+
       <div class="account-grid">
-        
+
         <!-- LEFT SIDEBAR: PROFILE OVERVIEW -->
         <aside class="profile-card">
           <div style="text-align:center;">
             <div class="profile-avatar-wrap">
-              <svg width="36" height="36" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+              <svg width="36" height="36" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+              </svg>
             </div>
-            <h2 id="accPageName" style="font-family:'Playfair Display', serif; font-size:1.35rem; color:var(--primary-dark); font-weight:700; margin-bottom:4px;">Guest Customer</h2>
-            <p id="accPageEmail" style="font-size:0.86rem; color:var(--text-muted); margin-bottom:14px;">Not signed in</p>
-            
-            <div style="background:#f8fafc; padding:10px 14px; border-radius:8px; font-size:0.8rem; color:#475569; margin-bottom:20px; display:flex; align-items:center; justify-content:center; gap:6px;">
-              <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="var(--primary-brand)"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            <h2 id="accPageName"
+              style="font-family:'Playfair Display', serif; font-size:1.35rem; color:var(--primary-dark); font-weight:700; margin-bottom:4px;">
+              Guest Customer</h2>
+            <p id="accPageEmail" style="font-size:0.86rem; color:var(--text-muted); margin-bottom:14px;">Not signed in
+            </p>
+
+            <div
+              style="background:#f8fafc; padding:10px 14px; border-radius:8px; font-size:0.8rem; color:#475569; margin-bottom:20px; display:flex; align-items:center; justify-content:center; gap:6px;">
+              <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="var(--primary-brand)">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
               <strong>Instant Express Checkout</strong>
             </div>
 
             <div style="display:flex; flex-direction:column; gap:10px;">
               <div id="unauthBtnGroup" style="display:flex; flex-direction:column; gap:10px;">
-                <button onclick="window.location.href='login.html?mode=login'" style="width:100%; background:var(--primary-brand); color:white; font-weight:700; padding:12px; border:none; border-radius:30px; font-size:0.9rem; cursor:pointer;">Log In</button>
-                <button onclick="window.location.href='login.html?mode=signup'" style="width:100%; background:#f1f5f9; color:var(--primary-dark); font-weight:700; padding:10px; border:1px solid #cbd5e1; border-radius:30px; font-size:0.88rem; cursor:pointer;">Create Account</button>
+                <button onclick="window.location.href='login.html?mode=login'"
+                  style="width:100%; background:var(--primary-brand); color:white; font-weight:700; padding:12px; border:none; border-radius:30px; font-size:0.9rem; cursor:pointer;">Log
+                  In</button>
+                <button onclick="window.location.href='login.html?mode=signup'"
+                  style="width:100%; background:#f1f5f9; color:var(--primary-dark); font-weight:700; padding:10px; border:1px solid #cbd5e1; border-radius:30px; font-size:0.88rem; cursor:pointer;">Create
+                  Account</button>
               </div>
-              <button id="signOutBtn" onclick="removeUserAccount(); window.location.href='index.html';" style="width:100%; background:#f1f5f9; color:#ef4444; font-weight:600; padding:10px; border:none; border-radius:30px; font-size:0.88rem; cursor:pointer; display:none;">Sign Out</button>
+              <button id="signOutBtn" onclick="removeUserAccount(); window.location.href='index.html';"
+                style="width:100%; background:#f1f5f9; color:#ef4444; font-weight:600; padding:10px; border:none; border-radius:30px; font-size:0.88rem; cursor:pointer; display:none;">Sign
+                Out</button>
             </div>
           </div>
         </aside>
 
         <!-- RIGHT MAIN PANEL: ORDER HISTORY TABLE -->
         <section class="orders-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:16px; border-bottom:1px solid #e2e8f0; flex-wrap:wrap; gap:12px;">
+          <div
+            style="display:flex; justify-content:space-between; align-items:center; padding-bottom:16px; border-bottom:1px solid #e2e8f0; flex-wrap:wrap; gap:12px;">
             <div>
-              <h2 style="font-family:'Playfair Display', serif; font-size:1.45rem; color:var(--primary-dark); font-weight:700;">My Order History</h2>
-              <p style="font-size:0.86rem; color:var(--text-muted); margin-top:2px;">Track past orders, view invoices, and monitor delivery status</p>
+              <h2
+                style="font-family:'Playfair Display', serif; font-size:1.45rem; color:var(--primary-dark); font-weight:700;">
+                My Order History</h2>
+              <p style="font-size:0.86rem; color:var(--text-muted); margin-top:2px;">Track past orders, view invoices,
+                and monitor delivery status</p>
             </div>
-            <span id="orderTotalCountBadge" style="background:#f1f5f9; color:var(--primary-dark); font-weight:700; font-size:0.82rem; padding:6px 14px; border-radius:20px;">0 Orders</span>
+            <span id="orderTotalCountBadge"
+              style="background:#f1f5f9; color:var(--primary-dark); font-weight:700; font-size:0.82rem; padding:6px 14px; border-radius:20px;">0
+              Orders</span>
           </div>
 
           <!-- DYNAMIC ORDER HISTORY TABLE -->
@@ -216,12 +267,17 @@
   </main>
 
   <!-- RECEIPT MODAL BACKDROP -->
-  <div class="modal-backdrop" id="receiptBackdrop" onclick="closeOrderReceiptModal()" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.75); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); z-index:99990;"></div>
+  <div class="modal-backdrop" id="receiptBackdrop" onclick="closeOrderReceiptModal()"
+    style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.75); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); z-index:99990;">
+  </div>
 
   <!-- RECEIPT MODAL -->
-  <div id="receiptModal" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); width:94%; max-width:640px; max-height:88vh; overflow-y:auto; background:#ffffff; border-radius:20px; box-shadow:0 25px 60px rgba(0,0,0,0.3); z-index:99999; padding:28px 24px; border:1px solid #e2e8f0;">
-    <button onclick="closeOrderReceiptModal()" aria-label="Close" style="position:absolute; top:16px; right:16px; background:#f1f5f9; border:none; width:32px; height:32px; border-radius:50%; font-size:18px; color:#475569; cursor:pointer; font-weight:700; display:flex; align-items:center; justify-content:center; transition:background 0.2s;" onmouseover="this.style.background='#e2e8f0'" onmouseout="this.style.background='#f1f5f9'">&times;</button>
-    
+  <div id="receiptModal"
+    style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); width:94%; max-width:640px; max-height:88vh; overflow-y:auto; background:#ffffff; border-radius:20px; box-shadow:0 25px 60px rgba(0,0,0,0.3); z-index:99999; padding:28px 24px; border:1px solid #e2e8f0;">
+    <button onclick="closeOrderReceiptModal()" aria-label="Close"
+      style="position:absolute; top:16px; right:16px; background:#f1f5f9; border:none; width:32px; height:32px; border-radius:50%; font-size:18px; color:#475569; cursor:pointer; font-weight:700; display:flex; align-items:center; justify-content:center; transition:background 0.2s;"
+      onmouseover="this.style.background='#e2e8f0'" onmouseout="this.style.background='#f1f5f9'">&times;</button>
+
     <div id="receiptModalBody"></div>
   </div>
 
@@ -250,7 +306,7 @@
     </div>
   </div>
 
-      <!-- FOOTER -->
+  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -263,13 +319,23 @@
             </div>
           </a>
           <p style="line-height: 1.6; color:var(--text-muted); max-width:500px; margin-bottom:16px;">
-            Barchi Furniture is your premier destination for handcrafted solid teak wood furniture, luxury sofas, and tailor-made interior solutions. This website is owned and managed by BARCHI FURNITURE. <a href="policies.html" style="color:var(--primary-brand, #c97a63); font-weight:600; text-decoration:underline;">Terms &amp; Conditions</a>
+            Barchi Furniture is your premier destination for handcrafted solid teak wood furniture, luxury sofas, and
+            tailor-made interior solutions. This website is owned and managed by BARCHI FURNITURE. <a
+              href="policies.html"
+              style="color:var(--primary-brand, #c97a63); font-weight:600; text-decoration:underline;">Terms &amp;
+              Conditions</a>
           </p>
           <!-- Policy Navigation Links -->
           <div style="display:flex; flex-wrap:wrap; gap:12px 20px; margin-top:4px;">
-            <a href="shipping-policy.html" style="color:var(--primary-brand,#c97a63); font-weight:600; text-decoration:underline; font-size:13px;">Shipping Policy</a>
-            <a href="privacy-policy.html" style="color:var(--primary-brand,#c97a63); font-weight:600; text-decoration:underline; font-size:13px;">Privacy Policy</a>
-            <a href="refund-policy.html" style="color:var(--primary-brand,#c97a63); font-weight:600; text-decoration:underline; font-size:13px;">Refund Policy</a>
+            <a href="shipping-policy.html"
+              style="color:var(--primary-brand,#c97a63); font-weight:600; text-decoration:underline; font-size:13px;">Shipping
+              Policy</a>
+            <a href="privacy-policy.html"
+              style="color:var(--primary-brand,#c97a63); font-weight:600; text-decoration:underline; font-size:13px;">Privacy
+              Policy</a>
+            <a href="refund-policy.html"
+              style="color:var(--primary-brand,#c97a63); font-weight:600; text-decoration:underline; font-size:13px;">Refund
+              Policy</a>
           </div>
         </div>
 
@@ -278,9 +344,11 @@
             <h4>Solapur Main Showroom</h4>
           </div>
           <p style="margin-bottom:12px; color:var(--text-muted); font-size:13px; line-height:1.5;">
-            Park Chowk, Opp, Sidheshwar Mandir, Main Rd, near Adventure Park, Sidheshwar Peth, Solapur, Maharashtra 413001
+            Park Chowk, Opp, Sidheshwar Mandir, Main Rd, near Adventure Park, Sidheshwar Peth, Solapur, Maharashtra
+            413001
           </p>
-          <a href="contact.html" class="btn-primary" style="padding:8px 18px; font-size:12px; display:inline-block; text-decoration:none;">Contact Showroom</a>
+          <a href="contact.html" class="btn-primary"
+            style="padding:8px 18px; font-size:12px; display:inline-block; text-decoration:none;">Contact Showroom</a>
         </div>
       </div>
 
@@ -298,19 +366,34 @@
   <!-- MOBILE BOTTOM NAVIGATION BAR (mobile only, hidden on desktop via CSS) -->
   <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
     <a href="index.html" class="mobile-nav-item" id="nav-home">
-      <svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H5a1 1 0 01-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+      <svg viewBox="0 0 24 24">
+        <path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H5a1 1 0 01-1-1V9.5z" />
+        <path d="M9 21V12h6v9" />
+      </svg>
       <span>Home</span>
     </a>
     <a href="allcategorie.html" class="mobile-nav-item" id="nav-category">
-      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <svg viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="1" />
+        <rect x="14" y="3" width="7" height="7" rx="1" />
+        <rect x="3" y="14" width="7" height="7" rx="1" />
+        <rect x="14" y="14" width="7" height="7" rx="1" />
+      </svg>
       <span>Category</span>
     </a>
     <a href="account.html" class="mobile-nav-item active" id="nav-account">
-      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <svg viewBox="0 0 24 24">
+        <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+        <circle cx="12" cy="7" r="4" />
+      </svg>
       <span>Account</span>
     </a>
     <a href="about.html" class="mobile-nav-item" id="nav-about">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <line x1="12" y1="8" x2="12" y2="12" />
+        <line x1="12" y1="16" x2="12.01" y2="16" />
+      </svg>
       <span>About Us</span>
     </a>
   </nav>
@@ -324,12 +407,12 @@
 
     async function renderCustomerProfilePage() {
       const account = getUserAccount();
-      
+
       const nameEl = document.getElementById('accPageName');
       const emailEl = document.getElementById('accPageEmail');
       const unauthBtnGroup = document.getElementById('unauthBtnGroup');
       const signOutBtn = document.getElementById('signOutBtn');
-      
+
       if (account && (account.name || account.email)) {
         if (nameEl) nameEl.textContent = account.name || "Barchi Customer";
         if (emailEl) emailEl.innerHTML = `${account.email || ''} ${account.phone ? `· <span style="color:#64748b;">${account.phone}</span>` : ''}`;
@@ -351,7 +434,7 @@
       if (!container) return;
 
       const account = getUserAccount();
-      
+
       // If user is not signed in, show sign-in prompt
       if (!account || (!account.email && !account.phone)) {
         if (badge) badge.textContent = "0 Orders";
@@ -391,7 +474,7 @@
             .ilike('client_email', cleanEmail)
             .order('created_at', { ascending: false });
           if (!error && Array.isArray(data)) orders = data;
-        } catch (e) {}
+        } catch (e) { }
       }
 
       if (orders.length === 0 && cleanEmail) {
@@ -406,7 +489,7 @@
             const data = await res.json();
             if (Array.isArray(data)) orders = data;
           }
-        } catch (e) {}
+        } catch (e) { }
       }
 
       // If user also has a phone number registered, check for phone matching
@@ -443,35 +526,35 @@
       container.innerHTML = `
         <div style="display:flex; flex-direction:column; gap:24px;">
           ${orders.map(ord => {
-            const rawStatus = (ord.status || 'Pending').trim();
-            const statusLower = rawStatus.toLowerCase();
-            const isDelivered = statusLower === 'delivered';
-            const formattedDate = ord.created_at ? new Date(ord.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Recent Order';
-            const rawItems = Array.isArray(ord.items) ? ord.items : (typeof ord.items === 'string' ? JSON.parse(ord.items || '[]') : []);
-            
-            let amount = parseFloat(ord.total_amount) || parseFloat(ord.total) || parseFloat(ord.totalPayable) || 0;
-            if (amount === 0 && rawItems.length > 0) {
-              amount = rawItems.reduce((sum, it) => sum + (parseFloat(it.price) || 0) * (parseInt(it.qty || it.quantity) || 1), 0);
-            }
+        const rawStatus = (ord.status || 'Pending').trim();
+        const statusLower = rawStatus.toLowerCase();
+        const isDelivered = statusLower === 'delivered';
+        const formattedDate = ord.created_at ? new Date(ord.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Recent Order';
+        const rawItems = Array.isArray(ord.items) ? ord.items : (typeof ord.items === 'string' ? JSON.parse(ord.items || '[]') : []);
 
-            // Payment Status: Strictly Paid or Failed
-            const rawPayStatus = (ord.payment_status || '').trim().toLowerCase();
-            const isPaid = ['paid', 'completed', 'success'].includes(rawPayStatus) || ['confirmed', 'processing', 'delivered', 'shipped'].includes(statusLower);
-            const payBadgeHtml = isPaid ? `<span class="pay-badge-paid">Paid</span>` : `<span class="pay-badge-failed">Failed</span>`;
+        let amount = parseFloat(ord.total_amount) || parseFloat(ord.total) || parseFloat(ord.totalPayable) || 0;
+        if (amount === 0 && rawItems.length > 0) {
+          amount = rawItems.reduce((sum, it) => sum + (parseFloat(it.price) || 0) * (parseInt(it.qty || it.quantity) || 1), 0);
+        }
 
-            // Address formatting
-            const addrParts = [ord.shipping_address, ord.city, ord.state].filter(Boolean);
-            if (ord.pincode) addrParts.push(`PIN: ${ord.pincode}`);
-            const formattedAddress = addrParts.length > 0 ? addrParts.join(', ') : 'Showroom Direct Delivery';
+        // Payment Status: Strictly Paid or Failed
+        const rawPayStatus = (ord.payment_status || '').trim().toLowerCase();
+        const isPaid = ['paid', 'completed', 'success'].includes(rawPayStatus) || ['confirmed', 'processing', 'delivered', 'shipped'].includes(statusLower);
+        const payBadgeHtml = isPaid ? `<span class="pay-badge-paid">Paid</span>` : `<span class="pay-badge-failed">Failed</span>`;
 
-            const itemsListHtml = rawItems.map(item => {
-              const p = productsCatalog.find(prod => String(prod.id) === String(item.id)) || {};
-              const img = p.image || p.image_url || item.image || (p.images && p.images[0]) || '';
-              const title = p.title || p.name || item.title || item.name || 'Barchi Luxury Furniture Item';
-              const qty = item.qty || item.quantity || 1;
-              const itemPrice = parseFloat(item.price || p.price || 0);
+        // Address formatting
+        const addrParts = [ord.shipping_address, ord.city, ord.state].filter(Boolean);
+        if (ord.pincode) addrParts.push(`PIN: ${ord.pincode}`);
+        const formattedAddress = addrParts.length > 0 ? addrParts.join(', ') : 'Showroom Direct Delivery';
 
-              return `
+        const itemsListHtml = rawItems.map(item => {
+          const p = productsCatalog.find(prod => String(prod.id) === String(item.id)) || {};
+          const img = p.image || p.image_url || item.image || (p.images && p.images[0]) || '';
+          const title = p.title || p.name || item.title || item.name || 'Barchi Luxury Furniture Item';
+          const qty = item.qty || item.quantity || 1;
+          const itemPrice = parseFloat(item.price || p.price || 0);
+
+          return `
                 <div style="display:flex; align-items:center; gap:14px; padding:12px; background:#f8fafc; border-radius:10px; border:1px solid #f1f5f9; margin-bottom:8px;">
                   ${img ? `<img src="${img}" style="width:54px; height:54px; object-fit:cover; border-radius:8px; flex-shrink:0; border:1px solid #e2e8f0;">` : `<div style="width:54px; height:54px; background:#e2e8f0; border-radius:8px; display:flex; align-items:center; justify-content:center; color:#94a3b8; font-weight:700; flex-shrink:0;">📦</div>`}
                   <div style="flex:1;">
@@ -483,22 +566,22 @@
                   </div>
                 </div>
               `;
-            }).join('');
+        }).join('');
 
-            // Steps for timeline
-            const steps = [
-              { label: 'Pending', desc: 'Order Placed' },
-              { label: 'Confirmed', desc: 'Order Confirmed' },
-              { label: 'Processing', desc: 'Preparing Furniture' },
-              { label: 'Delivered', desc: 'Delivered' }
-            ];
+        // Steps for timeline
+        const steps = [
+          { label: 'Pending', desc: 'Order Placed' },
+          { label: 'Confirmed', desc: 'Order Confirmed' },
+          { label: 'Processing', desc: 'Preparing Furniture' },
+          { label: 'Delivered', desc: 'Delivered' }
+        ];
 
-            let activeIdx = 0;
-            if (statusLower === 'confirmed') activeIdx = 1;
-            else if (statusLower === 'processing' || statusLower === 'out for delivery') activeIdx = 2;
-            else if (statusLower === 'delivered') activeIdx = 3;
+        let activeIdx = 0;
+        if (statusLower === 'confirmed') activeIdx = 1;
+        else if (statusLower === 'processing' || statusLower === 'out for delivery') activeIdx = 2;
+        else if (statusLower === 'delivered') activeIdx = 3;
 
-            const timelineHtml = isDelivered ? '' : `
+        const timelineHtml = isDelivered ? '' : `
               <div style="margin-top:18px; padding-top:16px; border-top:1px solid #f1f5f9;">
                 <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:#64748b; margin-bottom:14px; display:flex; align-items:center; gap:6px;">
                   <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -506,12 +589,12 @@
                 </div>
                 <div style="display:grid; grid-template-columns:repeat(4, 1fr); position:relative; gap:4px;">
                   ${steps.map((st, idx) => {
-                    const isDone = idx <= activeIdx;
-                    const isCurrent = idx === activeIdx;
-                    const dotBg = isDone ? '#10b981' : '#cbd5e1';
-                    const textColor = isDone ? '#0f172a' : '#94a3b8';
+          const isDone = idx <= activeIdx;
+          const isCurrent = idx === activeIdx;
+          const dotBg = isDone ? '#10b981' : '#cbd5e1';
+          const textColor = isDone ? '#0f172a' : '#94a3b8';
 
-                    return `
+          return `
                       <div style="display:flex; flex-direction:column; align-items:center; text-align:center; position:relative;">
                         <div style="width:26px; height:26px; border-radius:50%; background:${dotBg}; color:#ffffff; font-weight:800; font-size:0.75rem; display:flex; align-items:center; justify-content:center; box-shadow:${isCurrent ? '0 0 0 4px rgba(16,185,129,0.25)' : 'none'}; z-index:2; transition:all 0.3s;">
                           ${isDone ? '✓' : (idx + 1)}
@@ -519,12 +602,12 @@
                         <div style="font-size:0.78rem; font-weight:${isDone ? '700' : '500'}; color:${textColor}; margin-top:6px;">${st.label}</div>
                       </div>
                     `;
-                  }).join('')}
+        }).join('')}
                 </div>
               </div>
             `;
 
-            return `
+        return `
               <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:16px; padding:20px; box-shadow:0 4px 16px -2px rgba(0,0,0,0.04);">
                 <!-- ORDER CARD HEADER -->
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid #f1f5f9;">
@@ -569,7 +652,7 @@
                 </div>
               </div>
             `;
-          }).join('')}
+      }).join('')}
         </div>
       `;
     }
@@ -589,7 +672,7 @@
         try {
           const { data } = await _userSupabaseClient.from('orders').select('*').eq('id', orderId).single();
           if (data) ord = data;
-        } catch(e) {}
+        } catch (e) { }
       }
 
       if (!ord) return;
@@ -599,8 +682,8 @@
       const rawPayStatus = (ord.payment_status || '').trim().toLowerCase();
 
       // Check if order payment has been completed / confirmed
-      const isPaid = ['paid', 'completed', 'success'].includes(rawPayStatus) || 
-                     ['confirmed', 'processing', 'delivered', 'shipped'].includes(statusLower);
+      const isPaid = ['paid', 'completed', 'success'].includes(rawPayStatus) ||
+        ['confirmed', 'processing', 'delivered', 'shipped'].includes(statusLower);
 
       const productsCatalog = await getProductsCatalogAsync();
       const rawItems = Array.isArray(ord.items) ? ord.items : (typeof ord.items === 'string' ? JSON.parse(ord.items || '[]') : []);
@@ -662,7 +745,7 @@
             </div>
           </div>
         `;
-      } 
+      }
       // ==========================================
       // CASE 2: PAYMENT VERIFIED & CONFIRMED BILL
       // ==========================================
@@ -860,9 +943,10 @@
       if (modal) modal.style.display = 'none';
     }
   </script>
-  
 
-  
+
+
 
 </body>
+
 </html>

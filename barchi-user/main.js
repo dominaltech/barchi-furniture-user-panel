@@ -455,6 +455,7 @@ let cart = JSON.parse(localStorage.getItem('barchi_cart')) || [];
 let currentSlide = 0;
 
 document.addEventListener('DOMContentLoaded', async () => {
+  initMobileNavDrawer();
   initPwaInstallBanner();
   registerPwaServiceWorker();
   injectAuthModalsIfNeeded();
@@ -1091,29 +1092,186 @@ async function executeSearch(inputId) {
   showToast(`Found ${matched.length} matching items`);
 }
 
-function toggleMobileNav() {
+let _mobileNavInitialized = false;
+let _mobileNavIsOpening = false;
+let _mobileNavIsClosing = false;
+let _mobileNavHasEntered = false;
+let _mobileNavOpenToken = 0;
+
+function getMobileNavElements() {
+  const drawer = document.getElementById('mobileNavDrawer');
+  const openBtn = document.querySelector('.mobile-menu-btn');
+  const scroller = drawer ? drawer.querySelector('.mobile-nav-scroller') : null;
+  const sheet = drawer ? drawer.querySelector('.mobile-nav-sheet') : null;
+  return { drawer, openBtn, scroller, sheet };
+}
+
+function setMobileNavBackdropFallback(drawer, value) {
+  if (!drawer) return;
+  if (typeof CSS === 'undefined' || !CSS.supports('animation-timeline: scroll()')) {
+    drawer.style.setProperty('--drawer-backdrop', String(value));
+  }
+}
+
+function onMobileNavOpened() {
+  const { drawer, openBtn } = getMobileNavElements();
+  if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
+  setMobileNavBackdropFallback(drawer, 1);
+}
+
+function onMobileNavClosed() {
+  const { drawer, openBtn } = getMobileNavElements();
+  _mobileNavIsOpening = false;
+  _mobileNavIsClosing = false;
+  _mobileNavHasEntered = false;
+  if (drawer && drawer.open && typeof drawer.close === 'function') {
+    drawer.close();
+  }
+  if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+  setMobileNavBackdropFallback(drawer, 0);
+}
+
+function initMobileNavDrawer() {
+  if (_mobileNavInitialized) return;
+  const { drawer, scroller, sheet } = getMobileNavElements();
+  if (!drawer || !scroller || !sheet || typeof drawer.showModal !== 'function') return;
+  _mobileNavInitialized = true;
+
+  if (typeof CSS === 'undefined' || !CSS.supports('animation-timeline: scroll()')) {
+    scroller.addEventListener('scroll', () => {
+      const width = sheet.offsetWidth;
+      if (!width) return;
+      const ratio = Math.max(0, Math.min(1, 1 - scroller.scrollLeft / width));
+      drawer.style.setProperty('--drawer-backdrop', String(ratio));
+    }, { passive: true });
+  }
+
+  const visibleThreshold = window.innerWidth > 0 ? 1 / window.innerWidth : 0.01;
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const entry = entries.at(-1);
+      if (!entry || !drawer.open || _mobileNavIsOpening) return;
+
+      if (entry.intersectionRatio >= visibleThreshold) {
+        _mobileNavHasEntered = true;
+      }
+
+      if (entry.intersectionRatio < visibleThreshold && (_mobileNavIsClosing || _mobileNavHasEntered)) {
+        onMobileNavClosed();
+        return;
+      }
+
+      if (entry.intersectionRatio >= 0.99) {
+        onMobileNavOpened();
+      }
+    },
+    { root: drawer, threshold: [visibleThreshold, 1] }
+  );
+  observer.observe(sheet);
+
+  // Light-dismiss: tap on the dimmed backdrop area outside the sheet slides the drawer out.
+  drawer.addEventListener('click', (event) => {
+    if (!sheet.contains(event.target)) {
+      closeMobileNav();
+    }
+  });
+
+  // Slide out on Escape / back gesture instead of closing abruptly when cancelable.
+  drawer.addEventListener('cancel', (event) => {
+    if (event.cancelable) {
+      event.preventDefault();
+      closeMobileNav();
+    }
+  });
+
+  drawer.addEventListener('close', () => {
+    const { openBtn } = getMobileNavElements();
+    _mobileNavIsOpening = false;
+    _mobileNavIsClosing = false;
+    _mobileNavHasEntered = false;
+    if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+    setMobileNavBackdropFallback(drawer, 0);
+  });
+}
+
+async function openMobileNav() {
+  initMobileNavDrawer();
+  const { drawer, scroller, sheet } = getMobileNavElements();
+  if (!drawer || !scroller || !sheet || typeof drawer.showModal !== 'function') return;
+
   if (window.innerWidth > 768) {
-    const drawer = document.getElementById('mobileNavDrawer');
-    const backdrop = document.getElementById('backdrop');
-    if (drawer) drawer.classList.remove('open');
-    if (backdrop) backdrop.classList.remove('open');
+    onMobileNavClosed();
     return;
   }
 
-  const drawer = document.getElementById('mobileNavDrawer');
-  const backdrop = document.getElementById('backdrop');
-  if(drawer && backdrop) {
-    drawer.classList.toggle('open');
-    backdrop.classList.toggle('open');
+  if (drawer.open && !_mobileNavIsClosing) return;
+
+  closeCartDrawer();
+
+  const token = ++_mobileNavOpenToken;
+  _mobileNavIsClosing = false;
+  _mobileNavIsOpening = true;
+  _mobileNavHasEntered = false;
+  setMobileNavBackdropFallback(drawer, 0);
+
+  if (!drawer.open) {
+    drawer.showModal();
   }
+
+  if (typeof CSS === 'undefined' || !CSS.supports('scroll-initial-target', 'nearest') || scroller.scrollLeft < sheet.offsetWidth - 1) {
+    scroller.scrollTo({ left: scroller.offsetWidth, behavior: 'instant' });
+    await new Promise((resolve) =>
+      requestAnimationFrame(() => requestAnimationFrame(resolve))
+    );
+  }
+
+  if (token !== _mobileNavOpenToken || !drawer.open) return;
+
+  _mobileNavIsOpening = false;
+  scroller.scrollTo({ left: 0, behavior: 'auto' });
+}
+
+function closeMobileNav() {
+  initMobileNavDrawer();
+  const { drawer, scroller, sheet } = getMobileNavElements();
+  if (!drawer) return;
+
+  _mobileNavOpenToken++;
+  _mobileNavIsOpening = false;
+
+  if (!drawer.open) {
+    onMobileNavClosed();
+    return;
+  }
+
+  if (!scroller || !sheet || sheet.offsetWidth === 0 || scroller.scrollLeft >= sheet.offsetWidth - 1) {
+    onMobileNavClosed();
+    return;
+  }
+
+  _mobileNavIsClosing = true;
+  scroller.scrollTo({ left: scroller.offsetWidth, behavior: 'auto' });
+}
+
+function toggleMobileNav() {
+  initMobileNavDrawer();
+  const { drawer } = getMobileNavElements();
+  if (!drawer) return;
+
+  if (window.innerWidth > 768) {
+    onMobileNavClosed();
+    return;
+  }
+
+  if (drawer.open && !_mobileNavIsClosing) {
+    return closeMobileNav();
+  }
+  return openMobileNav();
 }
 
 window.addEventListener('resize', () => {
   if (window.innerWidth > 768) {
-    const drawer = document.getElementById('mobileNavDrawer');
-    const backdrop = document.getElementById('backdrop');
-    if (drawer) drawer.classList.remove('open');
-    if (backdrop) backdrop.classList.remove('open');
+    onMobileNavClosed();
   }
 });
 
@@ -1219,17 +1377,14 @@ function toggleCartDrawer(openState) {
   const backdrop = document.getElementById('backdrop');
   if(!drawer || !backdrop) return;
 
-  if(openState !== undefined) {
-    if(openState) {
-      drawer.classList.add('open');
-      backdrop.classList.add('open');
-    } else {
-      drawer.classList.remove('open');
-      backdrop.classList.remove('open');
-    }
+  const shouldOpen = openState !== undefined ? Boolean(openState) : !drawer.classList.contains('open');
+  if (shouldOpen) {
+    onMobileNavClosed();
+    drawer.classList.add('open');
+    backdrop.classList.add('open');
   } else {
-    drawer.classList.toggle('open');
-    backdrop.classList.toggle('open');
+    drawer.classList.remove('open');
+    backdrop.classList.remove('open');
   }
 }
 
@@ -1709,6 +1864,9 @@ function showIosInstallGuide() {
 }
 
 // EXPOSE UTILITIES TO WINDOW
+window.toggleMobileNav = toggleMobileNav;
+window.openMobileNav = openMobileNav;
+window.closeMobileNav = closeMobileNav;
 window.proceedToCheckoutOrSignIn = proceedToCheckoutOrSignIn;
 window.handleHeaderAccountClick = handleHeaderAccountClick;
 window.openSignInModal = openSignInModal;

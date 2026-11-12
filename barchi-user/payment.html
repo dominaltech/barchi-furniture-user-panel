@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -26,7 +26,7 @@
     <div class="container">
       <div class="header-row">
         <div class="header-left-wrap">
-          <button class="mobile-menu-btn" onclick="toggleMobileNav()" aria-label="Toggle navigation menu">
+          <button type="button" class="mobile-menu-btn" onclick="toggleMobileNav()" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNavDrawer">
             <span></span>
             <span></span>
             <span></span>
@@ -300,27 +300,31 @@
   
 
   <!-- SIDE NAVIGATION DRAWER (DESKTOP & MOBILE) -->
-  <div class="mobile-nav-drawer" id="mobileNavDrawer">
-    <div class="mobile-nav-header">
-      <a href="index.html" class="brand-logo" style="text-decoration:none;">
-        <img src="images/barchi-logo.png" alt="Barchi Logo" class="brand-logo-img">
-        <div class="brand-logo-text">
-          <div class="logo-main">BARCHI <span>FURNITURE</span></div>
-          <div class="logo-sub">LUXURY LIVING</div>
+  <dialog class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Navigation menu">
+    <div class="mobile-nav-scroller">
+      <nav class="mobile-nav-sheet" aria-label="Mobile menu">
+        <div class="mobile-nav-header">
+          <a href="index.html" class="brand-logo" style="text-decoration:none;">
+            <img src="images/barchi-logo.png" alt="Barchi Logo" class="brand-logo-img">
+            <div class="brand-logo-text">
+              <div class="logo-main">BARCHI <span>FURNITURE</span></div>
+              <div class="logo-sub">LUXURY LIVING</div>
+            </div>
+          </a>
+          <button type="button" class="close-btn mobile-nav-close-btn" style="color:var(--primary-dark)" onclick="closeMobileNav()" aria-label="Close navigation menu" autofocus>&times;</button>
         </div>
-      </a>
-      <button class="close-btn" style="color:var(--primary-dark)" onclick="toggleMobileNav()">&times;</button>
+        <div class="mobile-nav-body">
+          <ul class="mobile-nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="allcategorie.html">Category</a></li>
+            <li><a href="account.html">Account</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="policies.html">Policies</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+      </nav>
     </div>
-    <div class="mobile-nav-body">
-      <ul class="mobile-nav-list">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="allcategorie.html">Category</a></li>
-        <li><a href="account.html">Account</a></li>
-        <li><a href="about.html">About Us</a></li>
-        <li><a href="policies.html">Policies</a></li>
-        <li><a href="contact.html">Contact Us</a></li>
-      </ul>
-    </div>
-  </div>
+  </dialog>
 </body>
 </html>
