@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -14,6 +14,9 @@
   <meta name="apple-mobile-web-app-title" content="Barchi Furniture">
   <link rel="apple-touch-icon" href="icon-192.png">
 
+  <!-- Resource Hints -->
+  <link rel="preconnect" href="https://fyviuwmvyussvzeufuwg.supabase.co" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,8 +27,8 @@
   <!-- External Stylesheet -->
   <link rel="stylesheet" href="styles.css">
 
-  <!-- Supabase JS Client CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Supabase JS Client CDN (Deferred) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 
 <body>
@@ -53,8 +56,9 @@
           </a>
         </div>
 
-        <!-- Header Nav Links (About Us, Policies, Contact Us) -->
+        <!-- Header Nav Links (Wholesale, About Us, Policies, Contact Us) -->
         <ul class="header-nav-menu">
+          <li><a href="category.html?category=wholesale" class="header-nav-link" data-wholesale-link>Wholesale</a></li>
           <li><a href="about.html" class="header-nav-link ">About Us</a></li>
           <li><a href="policies.html" class="header-nav-link ">Policies</a></li>
           <li><a href="contact.html" class="header-nav-link ">Contact Us</a></li>
@@ -138,6 +142,7 @@
           <ul class="mobile-nav-list">
             <li><a href="index.html">Home</a></li>
             <li><a href="allcategorie.html">Category</a></li>
+            <li><a href="category.html?category=wholesale" data-wholesale-link>Wholesale</a></li>
             <li><a href="account.html">Account</a></li>
             <li><a href="about.html">About Us</a></li>
             <li><a href="policies.html">Policies</a></li>
@@ -149,7 +154,7 @@
   </dialog>
 
   <!-- HERO BANNER CAROUSEL -->
-  <section class="hero-slider">
+  <section class="hero-slider" id="heroSlider">
     <div class="slide active"
       style="background-image: url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1600&q=80');">
       <div class="slide-overlay"></div>
@@ -377,7 +382,7 @@
   </nav>
 
   <!-- JavaScript -->
-  <script src="main.js"></script>
+  <script defer src="main.js"></script>
 
 
 </body>

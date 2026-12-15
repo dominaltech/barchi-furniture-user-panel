@@ -13,13 +13,16 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Barchi Furniture">
   <link rel="apple-touch-icon" href="icon-192.png">
+  <!-- Resource Hints -->
+  <link rel="preconnect" href="https://fyviuwmvyussvzeufuwg.supabase.co" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 
 <body>
@@ -49,6 +52,7 @@
 
         <!-- Header Nav Links -->
         <ul class="header-nav-menu">
+          <li><a href="category.html?category=wholesale" class="header-nav-link" data-wholesale-link>Wholesale</a></li>
           <li><a href="about.html" class="header-nav-link ">About Us</a></li>
           <li><a href="policies.html" class="header-nav-link ">Policies</a></li>
           <li><a href="contact.html" class="header-nav-link ">Contact Us</a></li>
@@ -118,6 +122,7 @@
           <ul class="mobile-nav-list">
             <li><a href="index.html">Home</a></li>
             <li><a href="allcategorie.html">Category</a></li>
+            <li><a href="category.html?category=wholesale" data-wholesale-link>Wholesale</a></li>
             <li><a href="account.html">Account</a></li>
             <li><a href="about.html">About Us</a></li>
             <li><a href="policies.html">Policies</a></li>
@@ -235,40 +240,7 @@
     </a>
   </nav>
 
-  <script src="main.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', async () => {
-      const grid = document.getElementById('allCategoriesGrid');
-      if (!grid) return;
-
-      let cats = await getCategoriesCatalogAsync();
-      const prods = await getProductsCatalogAsync();
-
-      if (!cats || cats.length === 0) {
-        cats = [
-          { id: '1', name: 'Beds & Bedroom', thumbnail_url: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=600&q=80' },
-          { id: '2', name: 'Sofas & Living', thumbnail_url: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=600&q=80' },
-          { id: '3', name: 'Dining Sets', thumbnail_url: 'https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=600&q=80' },
-          { id: '4', name: 'Wardrobes & Storage', thumbnail_url: 'https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=600&q=80' },
-          { id: '5', name: 'Custom Teak Interiors', thumbnail_url: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=600&q=80' }
-        ];
-      }
-
-      grid.innerHTML = cats.map(c => {
-        const count = prods.filter(p => String(p.category_id) === String(c.id)).length;
-        const img = c.thumbnail_url || c.image || 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=600&q=80';
-        return `
-          <div class="category-card" onclick="location.href='category.html?id=${c.id}'">
-            <div class="category-img-wrap">
-              <img src="${img}" alt="${c.name}">
-            </div>
-            <h3>${c.name}</h3>
-            <span>${count > 0 ? count : 4} ${count === 1 ? 'Design' : 'Designs'} Available</span>
-          </div>
-        `;
-      }).join('');
-    });
-  </script>
+  <script defer src="main.js"></script>
 
 
 </body>

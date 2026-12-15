@@ -2,7 +2,7 @@
 // BARCHI FURNITURE STOREFRONT - SERVICE WORKER & PWA ENGINE
 // ============================================================================
 
-const CACHE_NAME = 'barchi-user-pwa-v3';
+const CACHE_NAME = 'barchi-user-pwa-v4';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -10,6 +10,7 @@ const ASSETS_TO_CACHE = [
   './allproduct.html',
   './allcategorie.html',
   './category.html',
+  './subcategory.html',
   './product-detail.html',
   './account.html',
   './login.html',
@@ -57,12 +58,34 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-// FETCH: Network-first with Cache fallback for seamless experience
+// FETCH: Stale-While-Revalidate for local static assets, Network-First for HTML pages
 self.addEventListener('fetch', (e) => {
-  // Ignore non-GET and API / Supabase requests from cache intercept
+  // Ignore non-GET, cross-origin, and API / Supabase requests from cache intercept
   if (e.request.method !== 'GET') return;
-  const url = e.request.url;
-  if (url.includes('/api/') || url.includes('supabase.co') || url.includes('phonepe.com')) {
+  const reqUrl = new URL(e.request.url);
+  if (reqUrl.origin !== self.location.origin) return;
+  if (reqUrl.pathname.includes('/api/') || e.request.url.includes('supabase.co') || e.request.url.includes('phonepe.com')) {
+    return;
+  }
+
+  const isStaticAsset = /\.(css|js|png|jpe?g|webp|svg|ico|json)$/i.test(reqUrl.pathname);
+
+  if (isStaticAsset) {
+    e.respondWith(
+      caches.open(CACHE_NAME).then((cache) =>
+        cache.match(e.request).then((cachedResponse) => {
+          const networkPromise = fetch(e.request)
+            .then((networkResponse) => {
+              if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
+                cache.put(e.request, networkResponse.clone());
+              }
+              return networkResponse;
+            })
+            .catch(() => cachedResponse);
+          return cachedResponse || networkPromise;
+        })
+      )
+    );
     return;
   }
 
@@ -80,7 +103,7 @@ self.addEventListener('fetch', (e) => {
       .catch(() => {
         return caches.match(e.request).then((cachedResponse) => {
           if (cachedResponse) return cachedResponse;
-          if (e.request.headers.get('accept') && e.request.headers.get('accept').includes('text/html')) {
+          if (e.request.mode === 'navigate' || (e.request.headers.get('accept') && e.request.headers.get('accept').includes('text/html'))) {
             return caches.match('./index.html');
           }
         });

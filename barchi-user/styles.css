@@ -462,8 +462,13 @@ body {
   }
 
   @keyframes fade-drawer-backdrop {
-    0% { --drawer-backdrop: 1; }
-    100% { --drawer-backdrop: 0; }
+    0% {
+      --drawer-backdrop: 1;
+    }
+
+    100% {
+      --drawer-backdrop: 0;
+    }
   }
 }
 
@@ -540,7 +545,7 @@ body {
   position: absolute;
   inset: 0;
   background: linear-gradient(0deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.45) 45%, rgba(0, 0, 0, 0.15) 100%),
-              linear-gradient(90deg, rgba(0, 0, 0, 0.5) 0%, transparent 100%);
+    linear-gradient(90deg, rgba(0, 0, 0, 0.5) 0%, transparent 100%);
 }
 
 .slide-content {
@@ -788,11 +793,13 @@ body {
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--border-color);
-  transition: var(--transition);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s ease, border-color 0.25s ease;
   display: flex;
   flex-direction: column;
   position: relative;
   cursor: pointer;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 340px;
 }
 
 .product-card:hover {
@@ -1971,7 +1978,7 @@ textarea.form-control {
 }
 
 .payment-option-card.active,
-.payment-option-card input[type="radio"]:checked + .payment-card-body {
+.payment-option-card input[type="radio"]:checked+.payment-card-body {
   border-color: #5f259f;
 }
 
@@ -2120,8 +2127,15 @@ textarea.form-control {
 }
 
 @keyframes modalPop {
-  0% { transform: scale(0.85); opacity: 0; }
-  100% { transform: scale(1); opacity: 1; }
+  0% {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 .pay-spinner-wrap {
@@ -2160,13 +2174,27 @@ textarea.form-control {
 }
 
 @keyframes spinRing {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes pulseGlow {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.15); opacity: 0.85; }
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.15);
+    opacity: 0.85;
+  }
 }
 
 .pay-modal-title {
@@ -2224,9 +2252,19 @@ textarea.form-control {
 }
 
 @keyframes bounceIn {
-  0% { transform: scale(0.3); opacity: 0; }
-  50% { transform: scale(1.1); }
-  100% { transform: scale(1); opacity: 1; }
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+
+  50% {
+    transform: scale(1.1);
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 .order-detail-box {
@@ -2322,8 +2360,15 @@ textarea.form-control {
 }
 
 @keyframes pwaSlideUp {
-  from { transform: translateY(30px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 .pwa-banner-icon {
@@ -2333,7 +2378,7 @@ textarea.form-control {
   object-fit: cover;
   flex-shrink: 0;
   border: 1px solid #e2e8f0;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
 }
 
 .pwa-banner-text {
@@ -2428,8 +2473,121 @@ textarea.form-control {
   max-width: 400px;
   width: 100%;
   text-align: center;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
   animation: pwaSlideUp 0.3s ease-out;
   position: relative;
 }
-
+
+/* ==========================================
+   SUBCATEGORIES GRID & PILL SWITCHER
+   ========================================== */
+.subcategories-section {
+  margin-bottom: 36px;
+}
+
+.subcategory-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.subcategory-card {
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+  padding: 12px 10px 16px;
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.subcategory-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-brand);
+}
+
+.subcategory-img-wrap {
+  width: 100%;
+  height: 110px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-bottom: 10px;
+  background: #f4efe9;
+}
+
+.subcategory-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.subcategory-card:hover .subcategory-img-wrap img {
+  transform: scale(1.06);
+}
+
+.subcategory-card h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary-dark);
+  margin-bottom: 2px;
+}
+
+.subcategory-card span {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.subcategory-pills-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 4px 0 18px;
+  margin-bottom: 12px;
+}
+
+.subcategory-pills-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.subcategory-pill {
+  flex: none;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  color: var(--primary-dark);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.subcategory-pill:hover,
+.subcategory-pill.active {
+  background: var(--primary-brand);
+  color: #ffffff;
+  border-color: var(--primary-brand);
+}
+
+@media (max-width: 1024px) {
+  .subcategory-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .subcategory-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .subcategory-img-wrap {
+    height: 96px;
+  }
+}

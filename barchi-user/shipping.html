@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -11,14 +12,20 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Barchi Furniture">
   <link rel="apple-touch-icon" href="icon-192.png">
+  <!-- Resource Hints -->
+  <link rel="preconnect" href="https://fyviuwmvyussvzeufuwg.supabase.co" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 
-  <!-- Supabase JS Client CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Supabase JS Client CDN (Deferred) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
+
 <body>
 
   <!-- MAIN HEADER (STICKY AT VERY TOP) -->
@@ -26,7 +33,8 @@
     <div class="container">
       <div class="header-row">
         <div class="header-left-wrap">
-          <button type="button" class="mobile-menu-btn" onclick="toggleMobileNav()" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+          <button type="button" class="mobile-menu-btn" onclick="toggleMobileNav()" aria-label="Toggle navigation menu"
+            aria-expanded="false" aria-controls="mobileNavDrawer">
             <span></span>
             <span></span>
             <span></span>
@@ -41,6 +49,7 @@
         </div>
 
         <ul class="header-nav-menu">
+          <li><a href="category.html?category=wholesale" class="header-nav-link" data-wholesale-link>Wholesale</a></li>
           <li><a href="about.html" class="header-nav-link ">About Us</a></li>
           <li><a href="policies.html" class="header-nav-link ">Policies</a></li>
           <li><a href="contact.html" class="header-nav-link ">Contact Us</a></li>
@@ -50,25 +59,37 @@
           <div class="search-input-wrap">
             <input type="text" id="searchInput" placeholder="Search for Sofas, Beds, Dining Tables...">
             <button class="search-btn" onclick="executeSearch('searchInput')">
-              <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
             </button>
           </div>
         </div>
 
         <div class="header-actions">
           <button class="action-btn" onclick="handleHeaderAccountClick()">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7" r="4" stroke-width="2"/></svg>
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" stroke-width="2" stroke-linecap="round" />
+              <circle cx="12" cy="7" r="4" stroke-width="2" />
+            </svg>
             Account
           </button>
           <button class="action-btn" onclick="toggleCartDrawer()">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
             Cart
             <span class="badge-count" id="cartCountDesktop">1</span>
           </button>
         </div>
 
         <button class="mobile-cart-btn" onclick="toggleCartDrawer()" aria-label="Cart">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
           <span class="badge-count" id="cartCountMobileHeader">1</span>
         </button>
 
@@ -86,7 +107,8 @@
       <div class="page-card" style="margin-bottom:0;">
         <div class="page-header">
           <h1>1. Shipping & Delivery Address</h1>
-          <p style="color:var(--text-muted); font-size:13px;">Enter your delivery address for Professional carpenter setup</p>
+          <p style="color:var(--text-muted); font-size:13px;">Enter your delivery address for Professional carpenter
+            setup</p>
         </div>
 
         <form onsubmit="handleShippingSubmit(event)">
@@ -106,7 +128,8 @@
           </div>
           <div class="form-group">
             <label>Flat / House No. / Street Address</label>
-            <input type="text" id="shipAddress" class="form-control" required placeholder="e.g. Flat 402, Sunshine Apartments, Main Road">
+            <input type="text" id="shipAddress" class="form-control" required
+              placeholder="e.g. Flat 402, Sunshine Apartments, Main Road">
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px;">
             <div class="form-group">
@@ -123,9 +146,12 @@
             </div>
           </div>
 
-          <button type="submit" class="btn-primary" style="width:100%; justify-content:center; padding:14px; font-size:15px; margin-top:10px;">
+          <button type="submit" class="btn-primary"
+            style="width:100%; justify-content:center; padding:14px; font-size:15px; margin-top:10px;">
             Proceed To Payment
-            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
           </button>
         </form>
       </div>
@@ -176,7 +202,7 @@
     </div>
   </div>
 
-      <!-- FOOTER -->
+  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -189,13 +215,23 @@
             </div>
           </a>
           <p style="line-height: 1.6; color:var(--text-muted); max-width:500px; margin-bottom:16px;">
-            Barchi Furniture is your premier destination for handcrafted solid teak wood furniture, luxury sofas, and tailor-made interior solutions. This website is owned and managed by BARCHI FURNITURE. <a href="policies.html" style="color:var(--primary-brand, #c97a63); font-weight:600; text-decoration:underline;">Terms &amp; Conditions</a>
+            Barchi Furniture is your premier destination for handcrafted solid teak wood furniture, luxury sofas, and
+            tailor-made interior solutions. This website is owned and managed by BARCHI FURNITURE. <a
+              href="policies.html"
+              style="color:var(--primary-brand, #c97a63); font-weight:600; text-decoration:underline;">Terms &amp;
+              Conditions</a>
           </p>
           <!-- Policy Navigation Links -->
           <div style="display:flex; flex-wrap:wrap; gap:12px 20px; margin-top:4px;">
-            <a href="shipping-policy.html" style="color:var(--primary-brand,#c97a63); font-weight:600; text-decoration:underline; font-size:13px;">Shipping Policy</a>
-            <a href="privacy-policy.html" style="color:var(--primary-brand,#c97a63); font-weight:600; text-decoration:underline; font-size:13px;">Privacy Policy</a>
-            <a href="refund-policy.html" style="color:var(--primary-brand,#c97a63); font-weight:600; text-decoration:underline; font-size:13px;">Refund Policy</a>
+            <a href="shipping-policy.html"
+              style="color:var(--primary-brand,#c97a63); font-weight:600; text-decoration:underline; font-size:13px;">Shipping
+              Policy</a>
+            <a href="privacy-policy.html"
+              style="color:var(--primary-brand,#c97a63); font-weight:600; text-decoration:underline; font-size:13px;">Privacy
+              Policy</a>
+            <a href="refund-policy.html"
+              style="color:var(--primary-brand,#c97a63); font-weight:600; text-decoration:underline; font-size:13px;">Refund
+              Policy</a>
           </div>
         </div>
 
@@ -204,9 +240,11 @@
             <h4>Solapur Main Showroom</h4>
           </div>
           <p style="margin-bottom:12px; color:var(--text-muted); font-size:13px; line-height:1.5;">
-            Park Chowk, Opp, Sidheshwar Mandir, Main Rd, near Adventure Park, Sidheshwar Peth, Solapur, Maharashtra 413001
+            Park Chowk, Opp, Sidheshwar Mandir, Main Rd, near Adventure Park, Sidheshwar Peth, Solapur, Maharashtra
+            413001
           </p>
-          <a href="contact.html" class="btn-primary" style="padding:8px 18px; font-size:12px; display:inline-block; text-decoration:none;">Contact Showroom</a>
+          <a href="contact.html" class="btn-primary"
+            style="padding:8px 18px; font-size:12px; display:inline-block; text-decoration:none;">Contact Showroom</a>
         </div>
       </div>
 
@@ -218,34 +256,51 @@
 
   <!-- TOAST NOTIFICATION -->
   <div class="toast" id="toast">
-    <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="var(--primary-brand)"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+    <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="var(--primary-brand)">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+    </svg>
     <span id="toastMsg">Item added to cart!</span>
   </div>
 
   <!-- MOBILE BOTTOM NAVIGATION BAR (mobile only, hidden on desktop via CSS) -->
   <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
     <a href="index.html" class="mobile-nav-item" id="nav-home">
-      <svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H5a1 1 0 01-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+      <svg viewBox="0 0 24 24">
+        <path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H5a1 1 0 01-1-1V9.5z" />
+        <path d="M9 21V12h6v9" />
+      </svg>
       <span>Home</span>
     </a>
     <a href="allcategorie.html" class="mobile-nav-item" id="nav-category">
-      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <svg viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="1" />
+        <rect x="14" y="3" width="7" height="7" rx="1" />
+        <rect x="3" y="14" width="7" height="7" rx="1" />
+        <rect x="14" y="14" width="7" height="7" rx="1" />
+      </svg>
       <span>Category</span>
     </a>
     <a href="account.html" class="mobile-nav-item" id="nav-account">
-      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <svg viewBox="0 0 24 24">
+        <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+        <circle cx="12" cy="7" r="4" />
+      </svg>
       <span>Account</span>
     </a>
     <a href="about.html" class="mobile-nav-item" id="nav-about">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <line x1="12" y1="8" x2="12" y2="12" />
+        <line x1="12" y1="16" x2="12.01" y2="16" />
+      </svg>
       <span>About Us</span>
     </a>
   </nav>
 
-  <script src="main.js"></script>
-  
+  <script defer src="main.js"></script>
 
-  
+
+
 
   <!-- SIDE NAVIGATION DRAWER (DESKTOP & MOBILE) -->
   <dialog class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Navigation menu">
@@ -259,12 +314,14 @@
               <div class="logo-sub">LUXURY LIVING</div>
             </div>
           </a>
-          <button type="button" class="close-btn mobile-nav-close-btn" style="color:var(--primary-dark)" onclick="closeMobileNav()" aria-label="Close navigation menu" autofocus>&times;</button>
+          <button type="button" class="close-btn mobile-nav-close-btn" style="color:var(--primary-dark)"
+            onclick="closeMobileNav()" aria-label="Close navigation menu" autofocus>&times;</button>
         </div>
         <div class="mobile-nav-body">
           <ul class="mobile-nav-list">
             <li><a href="index.html">Home</a></li>
             <li><a href="allcategorie.html">Category</a></li>
+            <li><a href="category.html?category=wholesale" data-wholesale-link>Wholesale</a></li>
             <li><a href="account.html">Account</a></li>
             <li><a href="about.html">About Us</a></li>
             <li><a href="policies.html">Policies</a></li>
@@ -275,4 +332,5 @@
     </div>
   </dialog>
 </body>
+
 </html>
