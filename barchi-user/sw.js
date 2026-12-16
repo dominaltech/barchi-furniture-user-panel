@@ -2,7 +2,7 @@
 // BARCHI FURNITURE STOREFRONT - SERVICE WORKER & PWA ENGINE
 // ============================================================================
 
-const CACHE_NAME = 'barchi-user-pwa-v4';
+const CACHE_NAME = 'barchi-user-pwa-v5';
 
 const ASSETS_TO_CACHE = [
   './',

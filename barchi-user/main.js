@@ -499,7 +499,9 @@ function extractProductImagesArray(item, fallbackItem) {
       val.forEach(parseValue);
     } else if (typeof val === 'string' && val.trim()) {
       let str = val.trim();
-      if (str.startsWith('[') || str.startsWith('"[')) {
+      if (str.startsWith('data:')) {
+        list.push(str);
+      } else if (str.startsWith('[') || str.startsWith('"[')) {
         try {
           let parsed = JSON.parse(str);
           if (typeof parsed === 'string') parsed = JSON.parse(parsed);
@@ -667,16 +669,32 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 });
 
+let _defaultHeroHtml = '';
+
 function renderHeroBanners(bannerList) {
   const slider = document.getElementById('heroSlider');
-  if (!slider || !Array.isArray(bannerList) || bannerList.length === 0) return;
+  if (!slider) return;
+  if (!_defaultHeroHtml) {
+    _defaultHeroHtml = slider.innerHTML;
+  }
+
+  if (!Array.isArray(bannerList) || bannerList.length === 0) {
+    if (_lastHeroSignature && _defaultHeroHtml) {
+      _lastHeroSignature = '';
+      slider.innerHTML = _defaultHeroHtml;
+      currentSlide = 0;
+      startAutoSlider();
+    }
+    return;
+  }
 
   const sig = bannerList.map(b => `${b.id}:${b.title}:${b.subtitle}:${b.image_url}`).join('|');
   if (sig === _lastHeroSignature) return;
   _lastHeroSignature = sig;
 
   const slidesHtml = bannerList.map((b, idx) => `
-    <div class="slide ${idx === 0 ? 'active' : ''}" style="background-image: url('${escapeHtml(b.image_url)}');">
+    <div class="slide ${idx === 0 ? 'active' : ''}">
+      <img class="slide-bg-img" src="${escapeHtml(b.image_url)}" alt="${escapeHtml(b.title || 'Barchi Banner')}" ${idx === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="this.style.display='none';">
       <div class="slide-overlay"></div>
       <div class="container">
         <div class="slide-content">
@@ -718,7 +736,7 @@ async function loadHomePageIfPresent() {
   categories = freshCats;
   products = freshProds;
 
-  if (banners.length > 0) renderHeroBanners(banners);
+  renderHeroBanners(banners);
   syncWholesaleLinks(categories);
   renderUserCategories(categories, products);
   renderUserFilterTabs(categories);
@@ -2362,7 +2380,7 @@ function initPwaInstallBanner() {
   banner.id = 'barchiPwaInstallBanner';
   banner.className = 'pwa-install-banner';
   banner.innerHTML = `
-    <img src="icon-192.png" alt="Barchi Furniture" class="pwa-banner-icon" onerror="this.src='images/barchi-logo.png';">
+    <img src="icon-192.png" alt="Barchi Furniture" class="pwa-banner-icon" onerror="this.onerror=null;this.src='images/barchi-logo.png';">
     <div class="pwa-banner-text">
       <h4 class="pwa-banner-title">Barchi Furniture App</h4>
       <p class="pwa-banner-desc">Install for faster luxury shopping & tracking</p>
@@ -2426,7 +2444,7 @@ function showLocalFileInstallNotice() {
   modal.onclick = (e) => { if (e.target === modal) modal.remove(); };
   modal.innerHTML = `
     <div class="pwa-ios-modal">
-      <img src="icon-192.png" style="width:52px; height:52px; border-radius:12px; margin-bottom:12px; border:1px solid #e2e8f0;" onerror="this.src='images/barchi-logo.png';">
+      <img src="icon-192.png" style="width:52px; height:52px; border-radius:12px; margin-bottom:12px; border:1px solid #e2e8f0;" onerror="this.onerror=null;this.src='images/barchi-logo.png';">
       <h3 style="font-family:var(--font-serif); font-size:1.2rem; color:#0f172a; margin-bottom:6px;">Barchi Furniture PWA</h3>
       <p style="font-size:0.86rem; color:#475569; line-height:1.5; margin-bottom:16px;">
         Browser security requires an HTTP/HTTPS connection (or localhost) to trigger 1-tap app installation directly on your device.
@@ -2458,7 +2476,7 @@ function showIosInstallGuide() {
   modal.onclick = (e) => { if (e.target === modal) modal.remove(); };
   modal.innerHTML = `
     <div class="pwa-ios-modal">
-      <img src="icon-192.png" style="width:52px; height:52px; border-radius:12px; margin-bottom:12px; border:1px solid #e2e8f0;" onerror="this.src='images/barchi-logo.png';">
+      <img src="icon-192.png" style="width:52px; height:52px; border-radius:12px; margin-bottom:12px; border:1px solid #e2e8f0;" onerror="this.onerror=null;this.src='images/barchi-logo.png';">
       <h3 style="font-family:var(--font-serif); font-size:1.2rem; color:#0f172a; margin-bottom:6px;">Install Barchi Furniture</h3>
       <p style="font-size:0.85rem; color:#64748b; line-height:1.45; margin-bottom:16px;">
         Install our web app to your Home Screen for easy 1-tap access and fastest checkout.
